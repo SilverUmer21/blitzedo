@@ -18,9 +18,9 @@ export const Policies: React.FC<PoliciesProps> = ({ initialTab, onBackToHome }) 
 
   const handleTabChange = (tab: 'privacy' | 'terms' | 'use') => {
     setActiveTab(tab);
-    // Update hash silently so the link in browser updates as well
-    const hashValue = tab === 'privacy' ? '#/privacy-policy' : tab === 'terms' ? '#/terms' : '#/terms-of-use';
-    window.history.pushState(null, '', hashValue);
+    // Update path silently so the link in browser updates as well
+    const pathValue = tab === 'privacy' ? '/privacy-policy' : tab === 'terms' ? '/terms' : '/terms-of-use';
+    window.history.pushState(null, '', pathValue);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

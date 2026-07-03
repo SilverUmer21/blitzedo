@@ -50,9 +50,9 @@ export default function App() {
   const navigateTo = (route: RouteState) => {
     setCurrentRoute(route);
     let path = '/';
-    if (route === 'privacy') path = '#/privacy-policy';
-    else if (route === 'terms') path = '#/terms';
-    else if (route === 'use') path = '#/terms-of-use';
+    if (route === 'privacy') path = '/privacy-policy';
+    else if (route === 'terms') path = '/terms';
+    else if (route === 'use') path = '/terms-of-use';
 
     window.history.pushState(null, '', path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -64,6 +64,7 @@ export default function App() {
         <BlitzedoLanding 
           sandboxConfig={sandboxConfig} 
           setSandboxConfig={setSandboxConfig}
+          onNavigate={navigateTo}
         />
       ) : (
         <Policies 

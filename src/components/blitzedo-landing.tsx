@@ -9,6 +9,7 @@ import { SandboxConfig } from '../types';
 interface BlitzedoLandingProps {
   sandboxConfig: SandboxConfig;
   setSandboxConfig: (cfg: SandboxConfig) => void;
+  onNavigate?: (route: 'privacy' | 'terms' | 'use') => void;
 }
 
 const arrowVariants = {
@@ -19,6 +20,7 @@ const arrowVariants = {
 export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
   sandboxConfig,
   setSandboxConfig,
+  onNavigate,
 }) => {
   const [formState, setFormState] = useState({ name: '', email: '', message: '', projectType: 'web' });
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -544,9 +546,27 @@ export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
             <span>&copy; {new Date().getFullYear()} BLITZEDO. ALL RIGHTS PRESERVED.</span>
           </div>
           <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
-            <a href="#/privacy-policy" className="hover:text-white transition-colors duration-200">PRIVACY POLICY</a>
-            <a href="#/terms" className="hover:text-white transition-colors duration-200">TERMS & CONDITIONS</a>
-            <a href="#/terms-of-use" className="hover:text-white transition-colors duration-200">TERMS OF USE</a>
+            <a 
+              href="/privacy-policy" 
+              onClick={(e) => { e.preventDefault(); onNavigate?.('privacy'); }}
+              className="hover:text-white transition-colors duration-200"
+            >
+              PRIVACY POLICY
+            </a>
+            <a 
+              href="/terms" 
+              onClick={(e) => { e.preventDefault(); onNavigate?.('terms'); }}
+              className="hover:text-white transition-colors duration-200"
+            >
+              TERMS & CONDITIONS
+            </a>
+            <a 
+              href="/terms-of-use" 
+              onClick={(e) => { e.preventDefault(); onNavigate?.('use'); }}
+              className="hover:text-white transition-colors duration-200"
+            >
+              TERMS OF USE
+            </a>
             <span className="text-white/10 hidden sm:inline">|</span>
             <span className="text-white/40">SPEED: SUB-SECOND</span>
           </div>
