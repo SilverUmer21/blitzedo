@@ -541,12 +541,14 @@ export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
       <footer className="py-12 bg-void border-t border-border relative z-10 text-ash text-xs">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 font-mono">
           <div>
-            <span>&copy; {new Date().getFullYear()} BLITZEDO PRODUCTION HOUSE. ALL RIGHTS PRESERVED.</span>
+            <span>&copy; {new Date().getFullYear()} BLITZEDO. ALL RIGHTS PRESERVED.</span>
           </div>
-          <div className="flex gap-6">
-            <span>SPEED: SUB-SECOND</span>
-            <span>ACCURACY: SYMMETRIC</span>
-            <span>PING: OK</span>
+          <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
+            <a href="#/privacy-policy" className="hover:text-white transition-colors duration-200">PRIVACY POLICY</a>
+            <a href="#/terms" className="hover:text-white transition-colors duration-200">TERMS & CONDITIONS</a>
+            <a href="#/terms-of-use" className="hover:text-white transition-colors duration-200">TERMS OF USE</a>
+            <span className="text-white/10 hidden sm:inline">|</span>
+            <span className="text-white/40">SPEED: SUB-SECOND</span>
           </div>
         </div>
       </footer>
