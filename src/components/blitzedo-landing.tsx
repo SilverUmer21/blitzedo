@@ -11,6 +11,11 @@ interface BlitzedoLandingProps {
   setSandboxConfig: (cfg: SandboxConfig) => void;
 }
 
+const arrowVariants = {
+  initial: { width: 0, opacity: 0, marginLeft: 0 },
+  hover: { width: 14, opacity: 1, marginLeft: 8, transition: { type: "spring", stiffness: 350, damping: 22 } }
+};
+
 export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
   sandboxConfig,
   setSandboxConfig,
@@ -67,28 +72,38 @@ export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
           <div className="flex items-center gap-4">
             <motion.a
               href="#contact"
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              className="px-6 py-2.5 border border-red-500/30 hover:border-red-500 text-white bg-red-500/5 hover:bg-red-500/10 text-xs font-mono font-bold tracking-widest transition-all duration-300 uppercase cursor-pointer rounded-full active:scale-[0.98] flex items-center gap-1.5 group shadow-[0_0_15px_rgba(239,68,68,0.1)] hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+              initial="initial"
+              whileHover="hover"
+              whileTap="tap"
+              variants={{
+                initial: { scale: 1, y: 0 },
+                hover: { scale: 1.04, y: -1, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                tap: { scale: 0.97 }
+              }}
+              className="px-6 py-2.5 border border-red-500/30 hover:border-red-500 text-white bg-red-500/5 hover:bg-red-500/10 text-xs font-mono font-bold tracking-widest transition-all duration-300 uppercase cursor-pointer rounded-full flex items-center justify-center group shadow-[0_0_15px_rgba(239,68,68,0.1)] hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]"
             >
-              Get In Touch
-              <svg
-                className="ml-[0.1em] h-3.5 w-3.5 transition-none text-red-500"
-                fill="none"
-                viewBox="0 0 10 10"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+              <span>Get In Touch</span>
+              <motion.div
+                variants={arrowVariants}
+                className="overflow-hidden flex items-center shrink-0"
               >
-                <path
-                  d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                />
-              </svg>
+                <svg
+                  className="h-3.5 w-3.5 text-red-500"
+                  fill="none"
+                  viewBox="0 0 10 10"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                  />
+                </svg>
+              </motion.div>
             </motion.a>
           </div>
         </div>
@@ -109,63 +124,83 @@ export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
           </motion.h1>
 
           {/* Action buttons with modern glowing hover states */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <motion.a
-              href="#planner"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              className="px-8 py-4 bg-red-600 text-white hover:bg-red-500 transition-all duration-300 flex items-center gap-2.5 w-full sm:w-auto justify-center cursor-pointer rounded-full font-mono text-xs font-bold tracking-widest active:scale-[0.98] group shadow-[0_0_25px_rgba(220,38,38,0.25)] hover:shadow-[0_0_35px_rgba(220,38,38,0.45)] border border-red-500/30"
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              RUN BLUEPRINT COMPILER
-              <svg
-                className="ml-[0.1em] h-3.5 w-3.5 transition-none text-white"
-                fill="none"
-                viewBox="0 0 10 10"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+              <motion.a
+                href="#planner"
+                initial="initial"
+                whileHover="hover"
+                whileTap="tap"
+                variants={{
+                  initial: { scale: 1, y: 0 },
+                  hover: { scale: 1.05, y: -2, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                  tap: { scale: 0.96 }
+                }}
+                className="px-8 py-4 bg-red-600 text-white hover:bg-red-500 transition-all duration-300 flex items-center justify-center w-full sm:w-auto cursor-pointer rounded-full font-mono text-xs font-bold tracking-widest group shadow-[0_0_25px_rgba(220,38,38,0.25)] hover:shadow-[0_0_35px_rgba(220,38,38,0.45)] border border-red-500/30"
               >
-                <path
-                  d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                />
-              </svg>
-            </motion.a>
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              className="px-8 py-4 border border-white/10 bg-white/[0.02] text-white hover:bg-white/[0.08] hover:border-red-500/40 transition-all duration-300 flex items-center gap-2.5 w-full sm:w-auto justify-center cursor-pointer rounded-full font-mono text-xs font-bold tracking-widest active:scale-[0.98] group hover:shadow-[0_0_25px_rgba(239,68,68,0.1)]"
-            >
-              EXPLORE RECENT WORKS
-              <svg
-                className="ml-[0.1em] h-3.5 w-3.5 transition-none text-red-500"
-                fill="none"
-                viewBox="0 0 10 10"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
+                <span>RUN BLUEPRINT COMPILER</span>
+                <motion.div
+                  variants={arrowVariants}
+                  className="overflow-hidden flex items-center shrink-0"
+                >
+                  <svg
+                    className="h-3.5 w-3.5 text-white"
+                    fill="none"
+                    viewBox="0 0 10 10"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                    />
+                  </svg>
+                </motion.div>
+              </motion.a>
+              <motion.a
+                href="#projects"
+                initial="initial"
+                whileHover="hover"
+                whileTap="tap"
+                variants={{
+                  initial: { scale: 1, y: 0 },
+                  hover: { scale: 1.05, y: -2, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                  tap: { scale: 0.96 }
+                }}
+                className="px-8 py-4 border border-white/10 bg-white/[0.02] text-white hover:bg-white/[0.08] hover:border-red-500/40 transition-all duration-300 flex items-center justify-center w-full sm:w-auto cursor-pointer rounded-full font-mono text-xs font-bold tracking-widest group hover:shadow-[0_0_25px_rgba(239,68,68,0.1)]"
               >
-                <path
-                  d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                />
-              </svg>
-            </motion.a>
-          </motion.div>
+                <span>EXPLORE RECENT WORKS</span>
+                <motion.div
+                  variants={arrowVariants}
+                  className="overflow-hidden flex items-center shrink-0"
+                >
+                  <svg
+                    className="h-3.5 w-3.5 text-red-500"
+                    fill="none"
+                    viewBox="0 0 10 10"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                    />
+                  </svg>
+                </motion.div>
+              </motion.a>
+            </motion.div>
         </div>
 
         {/* Floating Scroll Indicator */}
@@ -451,37 +486,47 @@ export const BlitzedoLanding: React.FC<BlitzedoLandingProps> = ({
                 <motion.button
                   type="submit"
                   disabled={submitting || formSubmitted}
-                  whileHover={submitting || formSubmitted ? {} : { scale: 1.04, y: -1 }}
-                  whileTap={submitting || formSubmitted ? {} : { scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="px-8 py-4 bg-red-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer disabled:bg-white/20 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(220,38,38,0.25)] hover:shadow-[0_0_30px_rgba(220,38,38,0.5)] rounded-full group"
+                  initial="initial"
+                  whileHover={submitting || formSubmitted ? {} : "hover"}
+                  whileTap={submitting || formSubmitted ? {} : "tap"}
+                  variants={{
+                    initial: { scale: 1, y: 0 },
+                    hover: { scale: 1.04, y: -1, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                    tap: { scale: 0.97 }
+                  }}
+                  className="px-8 py-4 bg-red-600 text-white font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all flex items-center justify-center w-full sm:w-auto cursor-pointer disabled:bg-white/20 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(220,38,38,0.25)] hover:shadow-[0_0_30px_rgba(220,38,38,0.5)] rounded-full group"
                 >
                   {submitting ? (
-                    <>TRANSMITTING...</>
+                    <span>TRANSMITTING...</span>
                   ) : formSubmitted ? (
-                    <>
-                      <CheckCircle className="h-4 w-4 text-green-400" /> SYSTEM DEPLOYED
-                    </>
-                  ) : (
                     <span className="flex items-center gap-2">
-                      TRANSMIT SPECIFICATIONS
-                      <svg
-                        className="h-3.5 w-3.5 transition-none text-white animate-pulse"
-                        fill="none"
-                        viewBox="0 0 10 10"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                          stroke="currentColor"
-                          strokeWidth="1.25"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                        />
-                      </svg>
+                      <CheckCircle className="h-4 w-4 text-green-400" /> SYSTEM DEPLOYED
                     </span>
+                  ) : (
+                    <>
+                      <span>TRANSMIT SPECIFICATIONS</span>
+                      <motion.div
+                        variants={arrowVariants}
+                        className="overflow-hidden flex items-center shrink-0"
+                      >
+                        <svg
+                          className="h-3.5 w-3.5 text-white animate-pulse"
+                          fill="none"
+                          viewBox="0 0 10 10"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                            stroke="currentColor"
+                            strokeWidth="1.25"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                          />
+                        </svg>
+                      </motion.div>
+                    </>
                   )}
                 </motion.button>
               </div>

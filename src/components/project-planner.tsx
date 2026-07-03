@@ -8,6 +8,11 @@ import {
 } from 'lucide-react';
 import { PlannerState, PlatformType } from '../types';
 
+const arrowVariants = {
+  initial: { width: 0, opacity: 0, marginLeft: 0 },
+  hover: { width: 14, opacity: 1, marginLeft: 8, transition: { type: "spring", stiffness: 350, damping: 22 } }
+};
+
 export const ProjectPlanner: React.FC = () => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [planner, setPlanner] = useState<PlannerState>({
@@ -378,12 +383,23 @@ export const ProjectPlanner: React.FC = () => {
                 <div className="flex justify-end pt-6 border-t border-white/5">
                   <motion.button
                     onClick={() => setStep(2)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                    className="px-8 py-3.5 bg-white text-black font-mono font-bold text-xs uppercase tracking-widest hover:bg-gray-200 transition-all duration-200 flex items-center gap-2.5 cursor-pointer rounded-full active:scale-[0.98] shadow-lg"
+                    initial="initial"
+                    whileHover="hover"
+                    whileTap="tap"
+                    variants={{
+                      initial: { scale: 1, y: 0 },
+                      hover: { scale: 1.05, y: -2, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                      tap: { scale: 0.97 }
+                    }}
+                    className="px-8 py-3.5 bg-white text-black font-mono font-bold text-xs uppercase tracking-widest hover:bg-gray-200 transition-all duration-200 flex items-center justify-center cursor-pointer rounded-full shadow-lg"
                   >
-                    CONTINUE BUILD <ChevronRight className="h-4 w-4" />
+                    <span>CONTINUE BUILD</span>
+                    <motion.div
+                      variants={arrowVariants}
+                      className="overflow-hidden flex items-center shrink-0"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </motion.div>
                   </motion.button>
                 </div>
               </motion.div>
@@ -444,28 +460,38 @@ export const ProjectPlanner: React.FC = () => {
                   </motion.button>
                   <motion.button
                     onClick={runCompiler}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                    className="px-8 py-3.5 bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all duration-300 flex items-center gap-2 cursor-pointer rounded-full active:scale-[0.98] group shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] border border-red-500/30"
+                    initial="initial"
+                    whileHover="hover"
+                    whileTap="tap"
+                    variants={{
+                      initial: { scale: 1, y: 0 },
+                      hover: { scale: 1.05, y: -2, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                      tap: { scale: 0.97 }
+                    }}
+                    className="px-8 py-3.5 bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all duration-300 flex items-center justify-center cursor-pointer rounded-full group shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] border border-red-500/30"
                   >
-                    COMPILE BLUEPRINT
-                    <svg
-                      className="ml-[0.1em] h-3.5 w-3.5 transition-none text-white"
-                      fill="none"
-                      viewBox="0 0 10 10"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
+                    <span>COMPILE BLUEPRINT</span>
+                    <motion.div
+                      variants={arrowVariants}
+                      className="overflow-hidden flex items-center shrink-0"
                     >
-                      <path
-                        d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                      />
-                    </svg>
+                      <svg
+                        className="h-3.5 w-3.5 text-white"
+                        fill="none"
+                        viewBox="0 0 10 10"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                        />
+                      </svg>
+                    </motion.div>
                   </motion.button>
                 </div>
               </motion.div>
@@ -787,28 +813,38 @@ export const ProjectPlanner: React.FC = () => {
 
                   <motion.a
                     href="#contact"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                    className="px-8 py-3.5 bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer w-full sm:w-auto rounded-full active:scale-[0.98] group shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] border border-red-500/30"
+                    initial="initial"
+                    whileHover="hover"
+                    whileTap="tap"
+                    variants={{
+                      initial: { scale: 1, y: 0 },
+                      hover: { scale: 1.05, y: -2, transition: { type: "spring", stiffness: 400, damping: 15 } },
+                      tap: { scale: 0.97 }
+                    }}
+                    className="px-8 py-3.5 bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-red-500 transition-all duration-300 flex items-center justify-center cursor-pointer w-full sm:w-auto rounded-full group shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] border border-red-500/30"
                   >
-                    DEPLOY BLUEPRINT TO CREATIVE TEAM
-                    <svg
-                      className="ml-[0.1em] h-3.5 w-3.5 transition-none text-white"
-                      fill="none"
-                      viewBox="0 0 10 10"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
+                    <span>DEPLOY BLUEPRINT TO CREATIVE TEAM</span>
+                    <motion.div
+                      variants={arrowVariants}
+                      className="overflow-hidden flex items-center shrink-0"
                     >
-                      <path
-                        d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
-                      />
-                    </svg>
+                      <svg
+                        className="h-3.5 w-3.5 text-white"
+                        fill="none"
+                        viewBox="0 0 10 10"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.004 9.166 9.337.833m0 0v8.333m0-8.333H1.004"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="[stroke-dasharray:32] [stroke-dashoffset:32] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:[stroke-dashoffset:0]"
+                        />
+                      </svg>
+                    </motion.div>
                   </motion.a>
                 </div>
               </motion.div>
