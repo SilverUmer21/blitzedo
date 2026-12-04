@@ -22,3 +22,11 @@ body {
   overflow-x: hidden;
 }
 
+
+/* Readable, game-specific legal documents. */
+.legal-copy { font-size:16px; line-height:1.75; color:#ddd; }
+.legal-copy h1 { font-size:clamp(28px,5vw,40px); font-weight:800; line-height:1.15; color:white; margin-bottom:16px; }
+.legal-copy h2 { font-size:20px; font-weight:700; color:white; margin:28px 0 10px; }
+.legal-copy p { margin:12px 0; }
+.legal-copy a { color:#ff8f88; text-decoration:underline; overflow-wrap:anywhere; }
+.legal-copy small { color:#b6b6b6; }
