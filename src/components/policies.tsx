@@ -149,7 +149,7 @@ const TermsOfUseContent: React.FC = () => (
 <h2>Ownership and permitted use</h2><p>The game and its original content belong to TRUCK BUDDIES LLC or its licensors. Third-party components remain subject to their own licenses, listed in the game. Do not redistribute the game as your own, infringe third-party rights or use it unlawfully. These terms do not limit rights granted by open-source licenses or applicable law.</p>
 <h2>Updates</h2><p>We may issue updates, change features or discontinue support. Future changes to payments or data practices will be disclosed before they apply. Updates are distributed through the relevant app store; this release does not install updates itself.</p>
 <h2>Warranty and responsibility</h2><p>We aim to keep the game reliable, but cannot promise uninterrupted, error-free operation or that every local save can be recovered. To the extent permitted by law, the game is provided as available without additional warranties. Nothing here excludes liability that cannot legally be excluded or limits mandatory consumer rights.</p>
-<h2>Privacy and ending use</h2><p>See the <a href="privacy.html">Privacy Policy</a> for information about local saves and support messages. You can stop using the game at any time and uninstall it. Contact us first if you have a concern so we can try to resolve it.</p>
+<h2>Privacy and ending use</h2><p>See the <a href="/privacy-policy">Privacy Policy</a> for information about local saves and support messages. You can stop using the game at any time and uninstall it. Contact us first if you have a concern so we can try to resolve it.</p>
 </div>
 );
 
